@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSV to JSON Converter - Free Online Tool</title>
+<meta name="description" content="Convert CSV files to JSON format instantly in your browser. No upload required.">
+<style>*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0d1117;color:#c9d1d9;min-height:100vh;display:flex;flex-direction:column}
+header{background:#161b22;padding:16px 24px;border-bottom:1px solid #30363d;display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:18px;font-weight:600;color:#f0f6fc}
+main{flex:1;display:flex;flex-direction:column;gap:16px;padding:24px;max-width:1200px;margin:0 auto;width:100%}
+.ad-frame{width:100%;text-align:center;padding:12px 0}
+textarea{width:100%;min-height:200px;background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:16px;color:#c9d1d9;font-family:monospace;font-size:14px;resize:vertical}
+textarea:focus{outline:none;border-color:#58a6ff}
+input[type=text],input[type=number]{width:100%;background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:12px;color:#c9d1d9;font-size:14px}
+input:focus{outline:none;border-color:#58a6ff}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+button{background:#238636;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer}
+button:hover{background:#2ea043}
+button.secondary{background:#21262d;border:1px solid #30363d}
+button.secondary:hover{background:#30363d}
+.output{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:16px;color:#c9d1d9;font-family:monospace;font-size:14px;white-space:pre-wrap;word-break:break-word;min-height:80px}
+footer{text-align:center;padding:24px;color:#8b949e;font-size:12px;border-top:1px solid #30363d}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+select{background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:8px 12px;color:#c9d1d9}
+.label{font-size:12px;color:#8b949e;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px}
+.match{background:#23863633;padding:2px 4px;border-radius:4px}
+.error{color:#f85149}
+</style>
+</head>
+<body>
+<header><h1>CSV to JSON Converter</h1><span style="color:#8b949e;font-size:12px">Free Online Tool</span></header>
+<div class="ad-frame"><iframe data-aa="2437272" src="//acceptable.a-ads.com/2437272?size=Adaptive" style="border:0;padding:0;width:70%;height:auto;overflow:hidden;display:block;margin:auto"></iframe></div>
+<main>
+<div class="grid2"><div><div class="label">CSV</div><textarea id="csv" placeholder="name,age\nAlice,30"></textarea></div><div><div class="label">JSON</div><textarea id="json" readonly></textarea></div></div>
+<div class="btn-row"><button onclick="convert()">Convert</button><button class="secondary" onclick="clearAll()">Clear</button><button class="secondary" onclick="copyJson()">Copy JSON</button></div>
+</main>
+<div class="ad-frame"><iframe data-aa="2437272" src="//acceptable.a-ads.com/2437272?size=Adaptive" style="border:0;padding:0;width:70%;height:auto;overflow:hidden;display:block;margin:auto"></iframe></div>
+<footer>Built with love | Share this tool</footer>
+<script>
+function convert(){const raw=document.getElementById('csv').value.trim();if(!raw)return;const lines=raw.split(/\r?\n/);if(!lines.length)return;const delim=',';const headers=lines[0].split(delim).map(h=>h.trim().replace(/^"|"$/g,''));const out=[];for(let i=1;i<lines.length;i++){if(!lines[i].trim())continue;const vals=lines[i].split(delim);const obj={};headers.forEach((h,idx)=>{let v=vals[idx]||'';v=v.trim().replace(/^"|"$/g,'');obj[h]=v});out.push(obj)}document.getElementById('json').value=JSON.stringify(out,null,2)}
+function clearAll(){document.getElementById('csv').value='';document.getElementById('json').value=''}
+function copyJson(){const j=document.getElementById('json').value;if(j)navigator.clipboard.writeText(j).then(()=>alert('Copied'))}
+</script>
+</body>
+</html>
